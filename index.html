@@ -5,30 +5,244 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pit Planner: cook-day planning for smokers and griddles</title>
 <meta name="description" content="Pit Planner plans your cook day backward from dinner time, so everything comes off the smoker and griddle when you want it. Free for Android.">
+<link rel="canonical" href="https://pitplanner.glithero.icu/">
+<meta property="og:title" content="Pit Planner: cook-day planning for smokers and griddles">
+<meta property="og:description" content="Pit Planner plans your cook day backward from dinner time, so everything comes off the smoker and griddle when you want it. Free for Android.">
+<meta property="og:url" content="https://pitplanner.glithero.icu/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pitplanner.glithero.icu/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pit Planner app icon, name and tagline next to a plan screen from the app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121212">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<script>
+try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal');
+</script>
 </head>
 <body>
-<main>
-  <header class="hero">
-    <img class="icon" src="icon.png" alt="" width="96" height="96">
-    <h1>Pit Planner</h1>
-    <p class="tag">Cook-day planning for smokers and griddles.</p>
-    <p>Tell it what you're cooking and when you want to eat. Pit Planner works backward and tells you when each piece goes on, when to check it, and when it comes off, so the brisket, the ribs, and the sides all land at the same time. <a href="how-it-works/">See how it works</a>.</p>
-    <div class="buttons">
-      <a class="btn primary" href="https://play.google.com/apps/testing/io.github.mecheng70.pitplanner">Join the test on Google Play</a>
-      <a class="btn" href="how-it-works/">How it works</a>
+<header class="hero split">
+  <button class="theme" type="button" hidden>Light mode</button>
+  <div class="wrap hero-grid">
+    <div>
+      <img class="icon" src="icon.png" alt="" width="96" height="96">
+      <h1>Pit Planner</h1>
+      <p class="tag">Cook-day planning for smokers and griddles.</p>
+      <p>Tell it what you're cooking and when you want to eat. Pit Planner works backward and tells you when each piece goes on, when to check it, and when it comes off, so the brisket, the ribs, and the sides all land at the same time.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://play.google.com/apps/testing/io.github.mecheng70.pitplanner">Join the test on Google Play</a>
+        <a class="btn" href="#how">See how it works</a>
+      </div>
+      <p class="note">Free, Android only, US only for now. In closed testing now; the public Play Store listing comes after the test.</p>
     </div>
-    <p class="note">Free, Android only, US only for now. In closed testing now; the public Play Store listing comes after the test.</p>
-  </header>
+    <figure class="phone hero-shot"><img src="img/plan-main.webp" width="540" height="1124" fetchpriority="high" alt="Plan with brisket, chicken wings and chicken breasts, fire time 6:20 AM, pellets about 17 lb, no conflicts"></figure>
+  </div>
+</header>
 
-  <section>
-    <h2>Testers</h2>
-    <p>If you're on the tester list, join the test here from your Android phone, using the Google account signed into your Play Store: <a href="https://play.google.com/apps/testing/io.github.mecheng70.pitplanner">join the Pit Planner test</a>. Then install from the Play Store page it opens. Please stay in the test for 14 days. Not on the list yet? Email <a href="mailto:pitplanapp@gmail.com">pitplanapp@gmail.com</a> with the Google account you use on your phone.</p>
+<nav class="stagebar" aria-label="How it works, by stage">
+  <ul>
+    <li><a href="#setup"><b>1</b>Set up</a></li>
+    <li><a href="#plan"><b>2</b>Plan</a></li>
+    <li><a href="#cook"><b>3</b>Cook</a></li>
+    <li><a href="#learn"><b>4</b>Learn and share</a></li>
+  </ul>
+</nav>
+
+<main class="home">
+  <!-- Sample day: built from the plan shown in the screenshots below -->
+  <section class="day" id="how" aria-labelledby="day-h">
+    <h2 id="day-h">One Saturday, planned backward</h2>
+    <p>Dinner at 5:00 PM: a 12 lb brisket, 2 lb of wings and 4 chicken breasts. You pick the serve time. Pit Planner works out the rest.</p>
+
+    <div class="lanes" role="img" aria-label="Timeline from 6 AM to 5 PM. Fire the smoker at 6:20 AM. Brisket on at 6:40 AM, off at 3:40 PM, rests an hour. Wings on at 3:15 PM. Chicken breasts on the griddle at 4:40 PM. Everything is ready at 5:00 PM.">
+      <!-- Scale: 6:00 AM = 0%, 5:00 PM = 100% (660 minutes) -->
+      <div class="lane">
+        <div class="name">Smoker<small>Pit Boss 850</small></div>
+        <div class="track"><div class="bar fire" style="left:3.03%;width:96.97%">Fire 6:20 AM, hold at 225F</div></div>
+      </div>
+      <div class="lane">
+        <div class="name">Brisket<small>12 lb, smoker</small></div>
+        <div class="track">
+          <div class="bar" style="left:6.06%;width:81.82%">On 6:40 AM, about 9 hr, wrap at the stall</div>
+          <div class="bar rest" style="left:87.88%;width:9.09%">Rest</div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="name">Wings<small>2 lb, smoker</small></div>
+        <div class="track"><div class="bar" style="left:84.09%;width:15.15%">3:15 PM</div></div>
+      </div>
+      <div class="lane">
+        <div class="name">Breasts<small>4, griddle</small></div>
+        <div class="track"><div class="bar" style="left:96.97%;width:1.82%"></div></div>
+      </div>
+      <div class="axis">
+        <div></div>
+        <div class="ticks">
+          <span style="left:0%">6a</span>
+          <span style="left:27.27%">9a</span>
+          <span style="left:54.55%">12p</span>
+          <span style="left:81.82%">3p</span>
+          <span style="left:100%;transform:translateX(-100%)">5p</span>
+        </div>
+      </div>
+    </div>
+    <div class="key">
+      <span><i style="background:var(--accent)"></i>On heat</span>
+      <span><i style="background:#6b3a1c"></i>Resting</span>
+      <span><i style="background:#3a3a3a"></i>Smoker lit</span>
+    </div>
+
+    <ul class="steps-strip">
+      <li><time>6:20 AM</time>Fire the smoker to 225F</li>
+      <li><time>6:40 AM</time>Brisket on</li>
+      <li><time>Late morning</time>Check the brisket, wrap once the bark is set</li>
+      <li><time>3:15 PM</time>Wings on</li>
+      <li><time>3:40 PM</time>Brisket off, rest 60 min</li>
+      <li><time>4:40 PM</time>Chicken breasts on the griddle</li>
+      <li><time>5:00 PM</time>Serve</li>
+    </ul>
   </section>
 
-  <section>
-    <h2>What it does</h2>
+  <!-- 1. Set up -->
+  <section class="stage" id="setup">
+    <h2><b>1</b>Set up, once</h2>
+    <p class="intro">Three short screens the first time you open the app. You can change all of it later in Gear.</p>
+
+    <div class="step has-two">
+      <div class="shots two">
+        <figure class="phone"><img src="img/setup-welcome.webp" width="540" height="1124" loading="lazy" alt="Setup: pick Fahrenheit or Celsius, pounds or kilograms"></figure>
+        <figure class="phone"><img src="img/setup-cookers.webp" width="540" height="1124" loading="lazy" alt="Setup: a pellet smoker picked, plus a griddle and an oven for holding"></figure>
+      </div>
+      <div>
+        <h3>Pick your units and your gear</h3>
+        <p>Choose F or C, pounds or kilograms. Then tell it what you cook on: your smoker, a griddle, an oven for holding food warm.</p>
+        <p>Search the smoker list by brand or model. When it knows your smoker, it fills in the hopper size and grate area for you. Not listed? Enter it yourself.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="shots"><figure class="phone"><img src="img/setup-alerts.webp" width="540" height="1124" loading="lazy" alt="Setup: make sure alerts get through, with the permission rows and a test alert button"></figure></div>
+      <div>
+        <h3>Make sure alerts get through</h3>
+        <p>A 6 AM "wrap the brisket" alert has to ring with the phone asleep. Allow notifications, exact alarms and no battery limits, then send yourself a test alert and lock the phone.</p>
+        <p class="tip">Every step rings as a real alarm, like your alarm clock, not a quiet notification you might miss.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Plan -->
+  <section class="stage" id="plan">
+    <h2><b>2</b>Build the plan</h2>
+    <p class="intro">Add what you're cooking, pick when you want to eat, and the times fill in.</p>
+
+    <div class="step">
+      <div class="shots"><figure class="phone"><img src="img/plan-main.webp" width="540" height="1124" loading="lazy" alt="Plan with brisket, chicken wings and chicken breasts, fire time 6:20 AM, pellets about 17 lb, no conflicts"></figure></div>
+      <div>
+        <h3>Pick a serve time</h3>
+        <p>Choose <strong>Ready by</strong> and give the time you want to eat, or <strong>Start at</strong> and give the time you want to light the smoker. The other one is worked out for you.</p>
+        <p>Each food on the menu shows when it goes on and how long it's on heat. Tiles at the bottom show when to fire the smoker, how many pellets the cook needs and whether anything conflicts.</p>
+      </div>
+    </div>
+
+    <div class="step has-two">
+      <div class="shots two">
+        <figure class="phone"><img src="img/plan-add-food.webp" width="540" height="1124" loading="lazy" alt="Add food: search and food groups"></figure>
+        <figure class="phone"><img src="img/plan-food-details.webp" width="540" height="1124" loading="lazy" alt="Brisket details: weight, cooker, wrap, rest time and timing, with fire, off heat and serve times"></figure>
+      </div>
+      <div>
+        <h3>Add food</h3>
+        <p>Search or browse beef, pork, chicken and more. Set the weight or count, the cooker, how you wrap and how long it rests.</p>
+        <p>The bar at the bottom shows Fire, Off heat and Serve, and updates as you change things. Timing starts from hours per pound and you can set your own rate or total hours.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="shots"><figure class="phone"><img src="img/plan-temp-menu.webp" width="540" height="1124" loading="lazy" alt="Smoker temp menu, each temperature with its fire time"></figure></div>
+      <div>
+        <h3>Try a different smoker temp</h3>
+        <p>Open Smoker temp to see the fire time you'd get at each setting your smoker can do. Run hotter if you'd rather sleep in.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="shots"><figure class="phone"><img src="img/plan-conflicts.webp" width="540" height="1124" loading="lazy" alt="Conflicts sheet: two foods need the smoker at different temps, with fix buttons"></figure></div>
+      <div>
+        <h3>Fix conflicts in one tap</h3>
+        <p>If two foods need the smoker at different temps at the same time, or the cook needs more pellets than your hopper holds, the plan tells you in plain words.</p>
+        <p>Most problems come with a fix: move a food to the griddle, change the smoker temp, or edit the food. You can still start a plan with a warning. It's your call.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Cook -->
+  <section class="stage" id="cook">
+    <h2><b>3</b>Cook</h2>
+    <p class="intro">Tap Start cook. From here the app keeps time so you don't have to.</p>
+
+    <div class="step">
+      <div class="shots"><figure class="phone"><img src="img/cook-live.webp" width="540" height="1124" loading="lazy" alt="Live cook: Next up card says check the brisket in 1 hr 13 min, with Done and Adjust, and a chart with a lane for each food"></figure></div>
+      <div>
+        <h3>See what's next</h3>
+        <p>The big card shows the next step and how long until it's due. A chip says whether you're on plan, behind or ahead. Below, one lane per food shows the whole day.</p>
+        <p>Tap <strong>Done</strong> when you've done a step. If you're early or late, choose to keep the serve time (the food holds longer or shorter) or move it.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="shots"><figure class="phone"><img src="img/lock-screen-alert.webp" width="540" height="496" loading="lazy" alt="Step alerts on a locked phone with Done and +15 min buttons"></figure></div>
+      <div>
+        <h3>Answer from the lock screen</h3>
+        <p>Each step rings, even with the phone locked. Tap <strong>Done</strong> or <strong>+15 min</strong> right on the alert without opening the app. Miss it and it rings again every 10 minutes.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="shots"><figure class="phone"><img src="img/cook-options.webp" width="540" height="1124" loading="lazy" alt="Cook options: running behind or ahead, check again in 30 min, quiet alerts, pit went out, start over, end cook"></figure></div>
+      <div>
+        <h3>When the cook doesn't follow the plan</h3>
+        <ul>
+          <li><strong>Running behind or ahead:</strong> shift every step after now.</li>
+          <li><strong>Not yet:</strong> check again in 30 minutes.</li>
+          <li><strong>Quiet alerts</strong> for 30 minutes while you're busy.</li>
+          <li><strong>Pit went out:</strong> stop the clock until you're back up to temp.</li>
+        </ul>
+        <p>The plan re-works itself each time and tells you what happens to serve.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Learn and share -->
+  <section class="stage" id="learn">
+    <h2><b>4</b>Learn and share</h2>
+    <p class="intro">Every cook you save makes the next plan closer to how your smoker really runs.</p>
+
+    <div class="step has-two">
+      <div class="shots two">
+        <figure class="phone"><img src="img/cook-finished-rate.webp" width="540" height="1124" loading="lazy" alt="Cook finished: planned and actual times for each food, and a card offering a new brisket rate"></figure>
+        <figure class="phone"><img src="img/history-main.webp" width="540" height="1124" loading="lazy" alt="Cook history: the brisket rate and a saved cook"></figure>
+      </div>
+      <div>
+        <h3>It learns your smoker</h3>
+        <p>When the cook is done you see planned against actual time for each food. If the brisket finished early, the app offers a new rate for next time. Keep it or don't.</p>
+        <p>Saved cooks live in Cook history with your notes. Tap Cook again to put the same menu back on the plan with a new serve time.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="shots"><figure class="phone"><img src="img/shared-plan.webp" width="540" height="1124" loading="lazy" alt="Open shared plan: the sender's menu, a serve day, your smoker and Use this plan"></figure></div>
+      <div>
+        <h3>Share a plan</h3>
+        <p>Send your menu to someone cooking with you by text, email or any app. When they open it, the times are worked out for their gear and their cook rates, not yours.</p>
+        <p>The file holds the menu, serve time and smoker temp. Nothing personal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="does-h">
+    <h2 id="does-h">What it does</h2>
     <ul>
       <li>Plans the whole cook so every item finishes on time, across smokers and griddles.</li>
       <li>Starts with hours-per-pound timing, then learns from your own cooks.</li>
@@ -36,16 +250,56 @@
       <li>Share a plan with someone else cooking with you.</li>
       <li>No account, no ads, no tracking. Your plans stay on your phone.</li>
     </ul>
-    <p><a href="how-it-works/">See how it works, step by step</a>, with screenshots from the app.</p>
   </section>
 
-  <section>
-    <h2>Support</h2>
+  <section class="prose" aria-labelledby="testers-h">
+    <h2 id="testers-h">Testers</h2>
+    <p>If you're on the tester list, join the test here from your Android phone, using the Google account signed into your Play Store: <a href="https://play.google.com/apps/testing/io.github.mecheng70.pitplanner">join the Pit Planner test</a>. Then install from the Play Store page it opens. Please stay in the test for 14 days. Not on the list yet? Email <a href="mailto:pitplanapp@gmail.com">pitplanapp@gmail.com</a> with the Google account you use on your phone.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://play.google.com/apps/testing/io.github.mecheng70.pitplanner">Join the test on Google Play</a>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="support-h">
+    <h2 id="support-h">Support</h2>
     <p>Questions, bugs, or ideas: <a href="mailto:pitplanapp@gmail.com">pitplanapp@gmail.com</a>.</p>
   </section>
 </main>
 <footer>
-  <a href="how-it-works/">How it works</a> · <a href="privacy/">Privacy policy</a> · <a href="https://github.com/MechEng70/pitplanner">Source on GitHub</a> · © 2026 MechEng70
+  <a href="privacy/">Privacy policy</a> · <a href="https://github.com/MechEng70/pitplanner">Source on GitHub</a> · © 2026 MechEng70
 </footer>
+<script>
+(function () {
+  var root = document.documentElement, btn = document.querySelector('.theme');
+  function label() { btn.textContent = root.dataset.theme === 'light' ? 'Dark mode' : 'Light mode'; }
+  label(); btn.hidden = false;
+  btn.addEventListener('click', function () {
+    if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
+    var light = root.dataset.theme === 'light'; label();
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+  });
+  var links = document.querySelectorAll('.stagebar a'), bar = document.querySelector('.stagebar ul'), byId = {};
+  if (!('IntersectionObserver' in window)) return;
+  links.forEach(function (a) { byId[a.hash.slice(1)] = a; });
+  var nav = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var a = byId[e.target.id];
+      if (e.isIntersecting) {
+        links.forEach(function (l) { l.removeAttribute('aria-current'); });
+        a.setAttribute('aria-current', 'true');
+        bar.scrollLeft = a.parentNode.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+      } else if (a.hasAttribute('aria-current')) a.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  Object.keys(byId).forEach(function (id) { nav.observe(document.getElementById(id)); });
+  if (!document.documentElement.classList.contains('reveal')) return;
+  var rise = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.stage .phone').forEach(function (f) { rise.observe(f); });
+})();
+</script>
 </body>
 </html>
