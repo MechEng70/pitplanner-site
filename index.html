@@ -37,7 +37,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
         <a class="btn primary" href="https://play.google.com/apps/testing/io.github.mecheng70.pitplanner">Join the test on Google Play</a>
         <a class="btn" href="#how">See how it works</a>
       </div>
-      <p class="note">Free, Android only, US only for now. In closed testing now; the public Play Store listing comes after the test.</p>
+      <p class="note">Free to use, with an optional one-time Pro upgrade. Android only, US only for now. In closed testing now; the public Play Store listing comes after the test.</p>
     </div>
     <figure class="phone hero-shot"><img src="img/hero-plan.webp" width="540" height="1083" fetchpriority="high" alt="Plan with brisket, chicken wings and chicken breasts, fire time 6:20 AM, pellets about 17 lb, no conflicts"></figure>
   </div>
@@ -56,9 +56,9 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   <!-- Sample day: built from the plan shown in the screenshots below -->
   <section class="day" id="how" aria-labelledby="day-h">
     <h2 id="day-h">One Saturday, planned backward</h2>
-    <p>Dinner at 5:00 PM: a 12 lb brisket, 2 lb of wings and 4 chicken breasts. You pick the serve time. Pit Planner works out the rest.</p>
+    <p>Dinner at 5:00 PM: a 12 lb brisket, 2 lb of wings and 4 chicken breasts (Pro). You pick the serve time. Pit Planner works out the rest.</p>
 
-    <div class="lanes" role="img" aria-label="Timeline from 6 AM to 5 PM. Fire the smoker at 6:20 AM. Brisket on at 6:40 AM, off at 3:40 PM, rests an hour. Wings on at 3:15 PM. Chicken breasts on the griddle at 4:40 PM. Everything is ready at 5:00 PM.">
+    <div class="lanes" role="img" aria-label="Timeline from 6 AM to 5 PM. Fire the smoker at 6:20 AM. Brisket on at 6:40 AM, off at 3:40 PM, rests an hour. Wings on at 3:15 PM. Chicken breasts (Pro) on the griddle at 4:40 PM. Everything is ready at 5:00 PM.">
       <!-- Scale: 6:00 AM = 0%, 5:00 PM = 100% (660 minutes) -->
       <div class="lane">
         <div class="name">Smoker<small>Pit Boss 850</small></div>
@@ -76,7 +76,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
         <div class="track"><div class="bar" style="left:84.09%;width:15.15%">3:15 PM</div></div>
       </div>
       <div class="lane">
-        <div class="name">Breasts<small>4, griddle</small></div>
+        <div class="name">Breasts (Pro)<small>4, griddle</small></div>
         <div class="track"><div class="bar" style="left:96.97%;width:1.82%"></div></div>
       </div>
       <div class="axis">
@@ -102,7 +102,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       <li><time>Late morning</time>Check the brisket, wrap once the bark is set</li>
       <li><time>3:15 PM</time>Wings on</li>
       <li><time>3:40 PM</time>Brisket off, rest 60 min</li>
-      <li><time>4:40 PM</time>Chicken breasts on the griddle</li>
+      <li><time>4:40 PM</time>Chicken breasts (Pro) on the griddle</li>
       <li><time>5:00 PM</time>Serve</li>
     </ul>
   </section>
@@ -150,7 +150,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 
     <div class="step has-two">
       <div class="shots two">
-        <figure class="phone"><img src="img/plan-add-food.webp" width="540" height="1124" loading="lazy" alt="Add food: search and food groups"></figure>
+        <figure class="phone"><img src="img/plan-add-food.webp" width="540" height="1124" loading="lazy" alt="Add food: search and food groups, with Pro foods tagged Pro"></figure>
         <figure class="phone"><img src="img/plan-food-details.webp" width="540" height="1124" loading="lazy" alt="Brisket details: weight, cooker, wrap, rest time and timing, with fire, off heat and serve times"></figure>
       </div>
       <div>
@@ -242,6 +242,35 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     </div>
   </section>
 
+  <section class="prose" id="free-pro" aria-labelledby="pro-h">
+    <h2 id="pro-h">Free and Pro</h2>
+    <div class="plans">
+      <div class="plan-card">
+        <h3>Free</h3>
+        <ul>
+          <li>Brisket and chicken wings</li>
+          <li>Pit Boss smokers, plus "Not listed? Enter it yourself"</li>
+          <li>Griddle and oven</li>
+          <li>Alarms</li>
+          <li>Learned cook rates</li>
+          <li>Sharing plans</li>
+        </ul>
+      </div>
+      <div class="plan-card pro">
+        <h3>Pro <span class="price">$4.99 one time through Google Play</span></h3>
+        <ul>
+          <li>Tri-tip</li>
+          <li>St. Louis ribs and baby back ribs</li>
+          <li>Pork butt</li>
+          <li>Chicken breasts</li>
+          <li>Whole turkey</li>
+          <li>The other smoker makes</li>
+        </ul>
+      </div>
+    </div>
+    <p>Had Pit Planner before Pro? You get Pro free.</p>
+  </section>
+
   <section class="prose" aria-labelledby="does-h">
     <h2 id="does-h">What it does</h2>
     <ul>
@@ -249,7 +278,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       <li>Starts with hours-per-pound timing, then learns from your own cooks.</li>
       <li>Fahrenheit or Celsius.</li>
       <li>Share a plan with someone else cooking with you.</li>
-      <li>No account, no ads, no tracking. Your plans stay on your phone.</li>
+      <li>No account, no ads. Your plans stay on your phone.</li>
     </ul>
   </section>
 

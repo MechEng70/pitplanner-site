@@ -88,6 +88,13 @@ main.home { max-width: 980px; padding-top: 8px; }
 
 .prose { max-width: 720px; margin: 0 auto; }
 .prose h2 { margin-top: 2.4em; scroll-margin-top: 64px; }
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.plan-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px 12px; }
+.plan-card.pro { border-color: var(--accent); }
+.plan-card h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.plan-card .price { display: block; color: var(--muted); font-size: 0.9rem; font-weight: 400; }
+.plan-card ul { margin: 8px 0 0; }
+@media (max-width: 600px) { .plans { grid-template-columns: 1fr; } }
 
 /* Screenshots rise in as they scroll into view (class added by the inline script) */
 .reveal .stage .phone { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
