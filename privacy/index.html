@@ -5,50 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pit Planner privacy policy</title>
 <link rel="icon" href="../icon.png">
-<link rel="stylesheet" href="../style.css?v=20261202">
+<link rel="stylesheet" href="../style.css?v=20261224">
 </head>
 <body>
 <main>
   <p><a href="../">&larr; Pit Planner</a></p>
   <h1>Privacy policy</h1>
-  <p class="note">Effective November 30, 2026</p>
+  <p class="note">Effective [DATE]</p>
 
-  <p>Pit Planner is an Android app published on Google Play by Jason Glithero (developer name MechEng70). It is free to use, with one optional purchase, Pit Planner Pro. This policy explains what the app does and does not do with your information. The short version: the app sends nothing to us, and we don't sell or share your data. Buying Pit Planner Pro goes through Google Play, under Google's privacy policy.</p>
+  <p>Pit Planner is an Android app published on Google Play by Jason Glithero (developer name MechEng70). It is free to use, with one optional purchase, Pit Planner Pro. This policy explains what the app does and does not do with your information. The short version: the app sends nothing to us on its own, and we don't sell or share your data. Buying Pit Planner Pro goes through Google Play, under Google's privacy policy. If you connect your own Home Assistant, the app talks to it straight from your phone.</p>
 
   <h2>What the app stores</h2>
-  <p>Your cook plans, settings, and cook history are saved only on your phone, in the app's private storage. They are never sent to us or to anyone else.</p>
+  <p>Your cook plans, settings, and cook history are saved on your phone, in the app's private storage. The app never sends them to us on its own.</p>
 
   <h2>What the app does not do</h2>
   <ul>
-    <li>No account or sign-in.</li>
+    <li>No Pit Planner account or sign-in.</li>
     <li>No analytics, crash reporting, or tracking of our own.</li>
     <li>No ads or advertising IDs.</li>
     <li>No location, contacts, camera, microphone, or photo access.</li>
     <li>No data sold or shared with third parties.</li>
   </ul>
 
+  <h2>Home Assistant (optional, part of Pro)</h2>
+  <p>Home Assistant is software you run yourself. The connection is off until you type in your server's address and paste an access token you made there.</p>
+  <ul>
+    <li><strong>Where it goes.</strong> Your phone connects straight to the address you typed. Nothing passes through us, and we never see your address, your token, or your temperatures.</li>
+    <li><strong>What it reads.</strong> The app reads your Home Assistant's list of devices and sensors with their current values, and the name of the user the token belongs to. It uses them to find your smoker and probes and to show live temperatures. It changes nothing in your Home Assistant.</li>
+    <li><strong>When it connects.</strong> Only while you have a cook, the probe list, or the Home Assistant screen open in the app.</li>
+    <li><strong>What stays on your phone.</strong> The address and token are stored encrypted and are left out of Android backup. The sensors you picked, and which probe goes with which food, are saved with your cook data.</li>
+    <li><strong>Security on the way.</strong> An https address is encrypted. The app accepts plain http only for home-type addresses, and http is not encrypted. If the app is open on someone else's Wi-Fi with an http address saved, a device there could pose as your server and read your token. Use https if you can.</li>
+    <li><strong>Cookies.</strong> If your server, or a service in front of it, sets a cookie, the app keeps it while you are connected. Disconnect removes it.</li>
+    <li><strong>Turning it off.</strong> Disconnect, in Gear, removes the address, the token, your sensors and your probe picks from the phone. The token itself still exists in Home Assistant until you delete it there.</li>
+  </ul>
+
   <h2>Things you choose to do</h2>
   <ul>
     <li><strong>Sharing a plan.</strong> When you tap Share, the app hands the plan to Android's share sheet and you pick where it goes (text, email, and so on). Whatever app you choose handles it under its own privacy policy.</li>
     <li><strong>Importing a plan.</strong> When you open a plan file, the app reads only the file you pick.</li>
-    <li><strong>Android backup.</strong> If backup is turned on in your phone's settings, Android may include Pit Planner's data in your own Google backup. That backup is controlled by your Google account and Google's privacy policy; we can't see it.</li>
-    <li><strong>Buying Pit Planner Pro.</strong> Pro is a one-time purchase made through Google Play. Google handles the payment and keeps the record of the purchase under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. To do this the app includes Google's Play Billing software, which talks to Google Play to show the price, make the purchase, and check that your Google account owns it. Google's billing software may also send Google its own diagnostic information about how the purchase works. We never see your card details. Google may show us basic order details, like an order number, the date and the price, so we can handle refunds. The app itself sends nothing to us. The app keeps one note on your phone that Pro is on.</li>
+    <li><strong>Saving a rescue copy.</strong> If the app can't open its saved data, it offers you a copy to keep. The copy can include your cooks and the names of your Home Assistant sensors, never the address or token. You choose where it goes.</li>
+    <li><strong>Sending us a debug file.</strong> If something goes wrong, you can choose to send us a debug file. It holds your cooks and notes, your phone's model and time zone, never your Home Assistant address or token. We use it only to find the problem.</li>
+    <li><strong>Android backup.</strong> If backup is turned on in your phone's settings, Android may include Pit Planner's data in your own Google backup. That can include the names of the sensors you picked, never the address or token. That backup is controlled by your Google account and Google's privacy policy; we can't see it.</li>
+    <li><strong>Buying Pit Planner Pro.</strong> Pro is a one-time purchase made through Google Play. Google handles the payment and keeps the record of the purchase under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. To do this the app includes Google's Play Billing software, which contacts Google Play each time the app starts, to show the price, make the purchase, and check that your Google account owns it. Google's billing software may also send Google its own diagnostic information about how the purchase works. We never see your card details. Google may show us basic order details, like an order number, the date and the price, so we can handle refunds. The app keeps one note on your phone that Pro is on.</li>
   </ul>
 
-  <h2>Future features</h2>
-  <p>A planned optional Home Assistant connection would talk only to the Home Assistant server address you enter, directly from your phone. It is not in the current version. If a future version changes what the app does with data, this policy will be updated before that version is released, and the effective date above will change.</p>
-
   <h2>Children</h2>
-  <p>Pit Planner is meant for adults who cook and is not directed at children under 13. The app itself collects no personal information from anyone. If someone buys Pit Planner Pro, Google Play handles the purchase under Google's privacy policy.</p>
+  <p>Pit Planner is meant for adults who cook and is not directed at children under 13. The app itself sends us no personal information from anyone on its own. If someone buys Pit Planner Pro, Google Play handles the purchase under Google's privacy policy.</p>
 
-  <h2>Deleting your data</h2>
-  <p>Everything the app keeps lives on your phone; uninstalling the app deletes it. The record of a Pro purchase is kept by Google; see Google's privacy policy to manage it.</p>
+  <h2>Keeping and deleting your data</h2>
+  <p>Everything the app keeps stays on your phone until you delete it; uninstalling the app deletes it. A copy in your own Google backup is managed in your Google account. The record of a Pro purchase is kept by Google; see Google's privacy policy to manage it.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If a new version changes what the app does with data, we update this page before that version is released and change the date at the top.</p>
 
   <h2>Contact</h2>
   <p>Questions about this policy: <a href="mailto:pitplanapp@gmail.com">pitplanapp@gmail.com</a>.</p>
 </main>
 <footer>
-  <a href="../">Home</a> · © 2026 MechEng70
+  <a href="../">Home</a> · <a href="../privacy/" aria-current="page">Privacy policy</a> · <a href="../terms/">Terms of use</a> · © 2026 MechEng70
 </footer>
 </body>
 </html>
